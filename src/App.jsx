@@ -1,17 +1,22 @@
-import React, { useEffect } from 'react';
 import Lenis from 'lenis';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import { useEffect } from 'react';
+import Contact from './components/Contact';
 import Databases from './components/Databases';
 import Experience from './components/Experience';
-import Contact from './components/Contact';
+import Hero from './components/Hero';
+import Navbar from './components/Navbar';
 import MouseTrail from './components/ui/MouseTrail';
-import Games from './components/Games';
+import PrivateFinanceApp from './components/PrivateFinanceApp';
 
 function App() {
   useEffect(() => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/user-exp-sav') {
+      return undefined;
+    }
+
     // Console ASCII Art
-    console.log(`
+    console.log(
+      `
 %c
 ██████╗  █████╗ ██╗   ██╗██╗████████╗    ██╗  ██╗██╗  ██╗ █████╗ ███╗   ██╗ █████╗ ██╗
 ██╔══██╗██╔══██╗██║   ██║██║╚══██╔══╝    ██║ ██╔╝██║  ██║██╔══██╗████╗  ██║██╔══██╗██║
@@ -21,8 +26,7 @@ function App() {
 ╚═════╝ ╚═╝  ╚═╝  ╚═══╝  ╚═╝   ╚═╝       ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝
 
 `,
-      'color: #FF8700; font-weight: bold;'
-
+      'color: #FF8700; font-weight: bold;',
     );
 
     const lenis = new Lenis({
@@ -48,20 +52,26 @@ function App() {
     };
   }, []);
 
+  if (window.location.pathname.replace(/\/+$/, '') === '/user-exp-sav') {
+    return <PrivateFinanceApp />;
+  }
+
   return (
-    <div className="bg-background min-h-screen text-white selection:bg-papaya selection:text-white">
+    <div className='bg-background min-h-screen text-white selection:bg-papaya selection:text-white'>
       <MouseTrail />
       <Navbar />
       <main>
         <Hero />
         <Databases />
         <Experience />
-        <Games />
+        {/* <Games /> */}
         <Contact />
       </main>
 
-      <footer className="py-8 text-center text-gray-600 text-sm border-t border-white/5">
-        <p>© {new Date().getFullYear()} Google Antigravity. All rights reserved.</p>
+      <footer className='py-8 text-center text-gray-600 text-sm border-t border-white/5'>
+        <p>
+          © {new Date().getFullYear()} Google Antigravity. All rights reserved.
+        </p>
       </footer>
     </div>
   );
