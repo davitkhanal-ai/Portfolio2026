@@ -310,6 +310,16 @@ function FinanceApp() {
 
   async function saveRecord(table, input, id) {
     const payload = { ...input };
+    if (table === 'savings_transactions') {
+      if (!['deposit', 'withdrawal'].includes(payload.transaction_type)) {
+        throw new Error('Choose Add money or Withdraw money.');
+      }
+    }
+    if (table === 'credit_card_transactions') {
+      if (!['charge', 'payment'].includes(payload.transaction_type)) {
+        throw new Error('Choose a valid credit card transaction type.');
+      }
+    }
     if (table === 'monthly_income') payload.month = dateForMonth(payload.month);
     if (table === 'internet_bills' || table === 'electricity_bills') {
       payload.billing_month = dateForMonth(payload.billing_month);
@@ -709,6 +719,7 @@ function RecordModal({ table, item, cards, onClose, onSave, onError }) {
       if (field.type === 'checkbox') value[field.name] = false;
       else if (field.type === 'month') value[field.name] = monthFromDate(value[field.name]) || currentMonth;
       else if (field.type === 'date') value[field.name] = value[field.name] || (field.name === 'occurred_on' ? todayString : '');
+      else if (field.type === 'select') value[field.name] = field.options[0]?.value ?? '';
       else value[field.name] = value[field.name] ?? '';
     }
     if (table === 'credit_card_transactions' && !value.credit_card_id) value.credit_card_id = cards[0]?.id || '';
