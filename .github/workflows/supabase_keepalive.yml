@@ -1,0 +1,33 @@
+name: Supabase nightly keepalive
+
+on:
+  schedule:
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Invoke keepalive Edge Function
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          KEEPALIVE_TOKEN: ${{ secrets.KEEPALIVE_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ] || [ -z "$KEEPALIVE_TOKEN" ]; then
+            echo "Configure SUPABASE_URL, SUPABASE_ANON_KEY, and KEEPALIVE_TOKEN in GitHub Actions secrets."
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            --header "x-keepalive-token: $KEEPALIVE_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data '{}' \
+            "$SUPABASE_URL/functions/v1/keepalive"

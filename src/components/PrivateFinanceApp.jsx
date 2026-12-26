@@ -159,7 +159,15 @@ function FinanceLogin({ onLogin }) {
       const { data, error: invokeError } = await supabase.functions.invoke('username-login', {
         body: { username: username.trim(), password },
       });
-      if (invokeError) throw invokeError;
+      if (invokeError) {
+        const message = invokeError.message || '';
+        if (/failed to send/i.test(message) || /fetch/i.test(message)) {
+          throw new Error(
+            'The Edge Function request could not reach Supabase. Confirm username-login is deployed, your browser has network access to Supabase, and VITE_SUPABASE_URL points to this project.',
+          );
+        }
+        throw invokeError;
+      }
       if (!data?.access_token || !data?.refresh_token) {
         throw new Error('Sign-in failed. Check your username and password.');
       }
