@@ -22,6 +22,7 @@ The portfolio is a Vite/React application. `/user-exp-sav` is handled as a priva
    ```
 
    Replace the email and run this with the dashboard SQL Editor. The username must match what the login form uses and must be lowercase.
+
 3. Keep the Supabase project URL and publishable/anon key in `.env.local` using `.env.example` as a template. These are public client configuration values; never put the service-role key in a `VITE_` variable or browser code.
 4. Deploy the Edge Function and set its server-side secrets:
 
@@ -32,6 +33,7 @@ The portfolio is a Vite/React application. `/user-exp-sav` is handled as a priva
 
    `SUPABASE_URL` and `SUPABASE_ANON_KEY` are provided to Supabase Edge Functions by default. Keep the service-role key only in Supabase Function secrets.
    `--no-verify-jwt` is intentional for this username-login flow: the function performs password verification itself and must accept the public login request. Do not use this setting for functions that should require an authenticated Supabase user.
+
 5. Build and deploy the Vite app as usual. On GitHub Pages, configure the site to return the SPA entry point for `/user-exp-sav`; the existing Cloudflare deployment should use its SPA fallback.
 
 Username login resolves the username to the email address inside the Edge Function and then delegates password verification and throttling to Supabase Auth. The function always returns a generic invalid-credentials response and never returns the resolved email.
@@ -69,12 +71,12 @@ supabase secrets set KEEPALIVE_TOKEN=replace-with-a-long-random-secret
 
 Add these GitHub repository secrets under **Settings → Secrets and variables → Actions**:
 
-| Secret | Value |
-| --- | --- |
-| `SUPABASE_URL` | `https://YOUR_PROJECT_REF.supabase.co` |
-| `SUPABASE_ANON_KEY` | the target project's public/anon key |
-| `KEEPALIVE_TOKEN` | the exact value set with `supabase secrets set KEEPALIVE_TOKEN=...` |
+| Secret              | Value                                                               |
+| ------------------- | ------------------------------------------------------------------- |
+| `SUPABASE_URL`      | `https://YOUR_PROJECT_REF.supabase.co`                              |
+| `SUPABASE_ANON_KEY` | the target project's public/anon key                                |
+| `KEEPALIVE_TOKEN`   | the exact value set with `supabase secrets set KEEPALIVE_TOKEN=...` |
 
 GitHub Actions invokes the deployed function, which validates the token and executes a real read from `public.profiles`.
 
-This creates regular database/API activity. It does not guarantee that Supabase will never pause a project: inactivity rules, plan changes, and enforcement are controlled by Supabase. Check the current Supabase plan/project policy; if automated pausing prevention is prohibited or regular activity does not count, use a plan/support option offered by Supabase instead.
+This creates regular database/API activity. It does not guarantee that Supabase will never pause a project: inactivity rules, plan changes, and enforcement are controlled by Supabase. Check the current Supabase plan/project policy; if automated pausing prevention is prohibited or regular activity does not count, use a plan/support option offered by Supabase instead..
